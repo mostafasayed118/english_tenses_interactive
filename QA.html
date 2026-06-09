@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار إتقان المفردات الإنجليزية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .option-btn {
+            transition: all 0.2s ease;
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateX(-4px);
+            background-color: #e0e7ff;
+            border-color: #6366f1;
+        }
+        .correct-answer {
+            background-color: #dcfce7 !important;
+            border-color: #22c55e !important;
+            color: #15803d !important;
+        }
+        .wrong-answer {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #b91c1c !important;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-10 border-b border-slate-100">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-indigo-200">
+                    V
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg leading-tight text-slate-900">إتقان المفردات</h1>
+                    <p class="text-xs text-slate-500">English Vocabulary Quiz</p>
+                </div>
+            </div>
+            <div id="score-board" class="hidden flex items-center gap-4 bg-slate-50 px-4 py-2 rounded-full border border-slate-200">
+                <div class="text-left">
+                    <p class="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">النتيجة</p>
+                    <p class="font-bold text-indigo-600 text-lg"><span id="current-score">0</span> / <span id="total-questions">0</span></p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container max-w-3xl mx-auto px-4 py-8 flex flex-col justify-center">
+        
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="bg-white rounded-3xl shadow-xl p-8 md:p-12 text-center fade-in border border-slate-100">
+            <div class="mb-6 inline-block p-5 bg-indigo-50 rounded-full">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-extrabold mb-4 text-slate-900">اختبر معرفتك باللغة الإنجليزية</h2>
+            <p class="text-slate-600 mb-8 max-w-lg mx-auto leading-relaxed">
+                يحتوي هذا الاختبار على أسئلة لاختيار الكلمة الصحيحة لإكمال الجملة. 
+                يتم ترتيب الأسئلة بشكل عشوائي في كل مرة تبدأ فيها الاختبار.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10 text-right">
+                <div class="p-5 bg-slate-50 rounded-2xl border border-slate-100 hover:border-indigo-200 transition-colors">
+                    <div class="text-indigo-600 font-bold text-2xl mb-1">100</div>
+                    <div class="text-sm text-slate-600">سؤال متنوع</div>
+                </div>
+                <div class="p-5 bg-slate-50 rounded-2xl border border-slate-100 hover:border-indigo-200 transition-colors">
+                    <div class="text-indigo-600 font-bold text-2xl mb-1">4 خيارات</div>
+                    <div class="text-sm text-slate-600">لكل سؤال</div>
+                </div>
+                <div class="p-5 bg-slate-50 rounded-2xl border border-slate-100 hover:border-indigo-200 transition-colors">
+                    <div class="text-indigo-600 font-bold text-2xl mb-1">فوري</div>
+                    <div class="text-sm text-slate-600">معرفة النتيجة</div>
+                </div>
+            </div>
+
+            <button onclick="startQuiz()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-10 rounded-2xl transition-all shadow-lg shadow-indigo-200 hover:shadow-indigo-300 transform hover:-translate-y-1 text-lg">
+                ابدأ الاختبار الآن
+            </button>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" class="hidden">
+            <!-- Progress Bar -->
+            <div class="mb-6">
+                <div class="flex justify-between text-sm font-semibold text-slate-500 mb-2">
+                    <span>التقدم</span>
+                    <span id="progress-text">1 / 100</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-3 overflow-hidden">
+                    <div id="progress-bar" class="bg-indigo-600 h-3 rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden fade-in relative border border-slate-100">
+                <div class="absolute top-0 right-0 w-full h-1.5 bg-gradient-to-l from-indigo-500 via-purple-500 to-pink-500"></div>
+                
+                <div class="p-6 md:p-10">
+                    <div class="mb-3 text-sm font-bold text-indigo-500 uppercase tracking-wide flex items-center gap-2">
+                        <span class="bg-indigo-50 px-3 py-1 rounded-lg">السؤال <span id="q-number">1</span></span>
+                    </div>
+                    
+                    <h3 class="text-xl md:text-2xl font-bold text-slate-800 mb-8 leading-relaxed" dir="ltr" style="text-align: left;">
+                        <span id="q-sentence">Sentence goes here</span>
+                    </h3>
+
+                    <div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4" dir="ltr" style="text-align: left;">
+                        <!-- Options injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Feedback Footer -->
+                <div id="feedback-area" class="bg-slate-50 p-6 border-t border-slate-100 hidden flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div id="feedback-msg" class="font-bold text-lg"></div>
+                    <button id="next-btn" onclick="nextQuestion()" class="bg-slate-900 hover:bg-slate-800 text-white px-8 py-3 rounded-xl font-bold transition-colors flex items-center gap-2 shadow-lg">
+                        السؤال التالي
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="hidden bg-white rounded-3xl shadow-xl p-8 md:p-12 text-center fade-in border border-slate-100">
+            <div class="mb-8">
+                <div class="inline-flex items-center justify-center w-28 h-28 rounded-full bg-indigo-100 text-indigo-600 mb-6 shadow-inner">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-2">تم إنهاء الاختبار!</h2>
+                <p class="text-slate-500 text-lg">إليك ملخص أدائك في هذا الاختبار</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-6 max-w-sm mx-auto mb-10">
+                <div class="p-6 bg-green-50 rounded-2xl border border-green-100">
+                    <div class="text-4xl font-extrabold text-green-600 mb-1" id="final-score">0</div>
+                    <div class="text-sm text-green-800 font-bold uppercase tracking-wider">إجابة صحيحة</div>
+                </div>
+                <div class="p-6 bg-red-50 rounded-2xl border border-red-100">
+                    <div class="text-4xl font-extrabold text-red-600 mb-1" id="final-wrong">0</div>
+                    <div class="text-sm text-red-800 font-bold uppercase tracking-wider">إجابة خاطئة</div>
+                </div>
+            </div>
+
+            <div class="mb-10 p-6 bg-slate-50 rounded-2xl inline-block min-w-[200px]">
+                <div class="text-sm text-slate-500 mb-2 font-semibold">نسبة النجاح</div>
+                <div class="text-5xl font-extrabold text-slate-900" id="final-percent">0%</div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="restartQuiz()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-10 rounded-2xl transition-all shadow-lg shadow-indigo-200 hover:shadow-indigo-300 transform hover:-translate-y-1">
+                    إعادة الاختبار
+                </button>
+                <button onclick="showWelcome()" class="bg-white border-2 border-slate-200 hover:bg-slate-50 text-slate-700 font-bold py-4 px-10 rounded-2xl transition-all">
+                    العودة للرئيسية
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-6 mt-auto">
+        <div class="container mx-auto px-4 text-center text-slate-400 text-sm">
+            &copy; 2024 اختبار إتقان المفردات الإنجليزية. جميع الحقوق محفوظة.
+        </div>
+    </footer>
+
+    <script>
+        // Extracted from the provided files (First 100 questions for a robust, complete demo)
+        const questionData = [
+            { id: 1, sentence: "She walked slowly _________ the old bridge.", options: ["of", "likely", "a", "if"], answer: "of" },
+            { id: 2, sentence: "She likes coffee _________ tea in the morning.", options: ["button", "a", "before", "and"], answer: "and" },
+            { id: 3, sentence: "The cat hid _________ the sofa again.", options: ["to", "actually", "whenever", "capable"], answer: "to" },
+            { id: 4, sentence: "She ordered _________ cup of hot tea.", options: ["had", "or", "a", "until"], answer: "a" },
+            { id: 5, sentence: "The keys were inside the box _________ the table.", options: ["an", "security", "in", "ourselves"], answer: "in" },
+            { id: 6, sentence: "He learned to _________ when he was young.", options: ["is", "proper", "I", "during"], answer: "is" },
+            { id: 7, sentence: "He quietly told _________ the correct answer.", options: ["a", "you", "principle", "might"], answer: "you" },
+            { id: 8, sentence: "She was asked to _________ the class.", options: ["she", "are", "hello", "an"], answer: "are" },
+            { id: 9, sentence: "The keys were inside the box _________ the table.", options: ["electrical", "though", "for", "his"], answer: "for" },
+            { id: 10, sentence: "He politely asked _________ for directions.", options: ["should", "that", "poem", "last"], answer: "that" },
+            { id: 11, sentence: "She kept trying _________ she never gave up.", options: ["three", "emphasize", "traditional", "or"], answer: "or" },
+            { id: 12, sentence: "She gave _________ a very warm welcome.", options: ["an", "both", "hello", "it"], answer: "it" },
+            { id: 13, sentence: "She smiled _________ at the camera.", options: ["mine", "at", "as", "could"], answer: "as" },
+            { id: 14, sentence: "He learned to _________ when he was young.", options: ["some", "gently", "be", "whenever"], answer: "be" },
+            { id: 15, sentence: "He spoke _________ great confidence.", options: ["on", "a", "slow", "instead"], answer: "on" },
+            { id: 16, sentence: "She met _________ for the first time at school.", options: ["your", "without", "will", "designer"], answer: "your" },
+            { id: 17, sentence: "The cat hid _________ the sofa again.", options: ["could", "with", "an", "hi"], answer: "with" },
+            { id: 18, sentence: "They _________ arrive here before noon.", options: ["an", "can", "passage", "them"], answer: "can" },
+            { id: 19, sentence: "She refused to _________ without support.", options: ["normally", "have", "must", "rent"], answer: "have" },
+            { id: 20, sentence: "_________ helped me finish the difficult task.", options: ["have", "why", "this", "three"], answer: "this" },
+            { id: 21, sentence: "She is _________ honest and kind person.", options: ["an", "may", "twice", "than"], answer: "an" },
+            { id: 22, sentence: "The cat hid _________ the sofa again.", options: ["full", "yourself", "by", "bend"], answer: "by" },
+            { id: 23, sentence: "They worked _________ to finish on time.", options: ["swim", "hi", "not", "mad"], answer: "not" },
+            { id: 24, sentence: "He left early _________ avoid the heavy traffic.", options: ["yes", "a", "but", "him"], answer: "but" },
+            { id: 25, sentence: "She sat quietly _________ her best friend.", options: ["everything", "unhappy", "at", "site"], answer: "at" },
+            { id: 26, sentence: "She walked slowly _________ the old bridge.", options: ["prove", "three", "themselves", "from"], answer: "from" },
+            { id: 27, sentence: "_________ finished the entire project early.", options: ["ready", "an", "throughout", "I"], answer: "I" },
+            { id: 28, sentence: "_________ was the most dedicated student.", options: ["upon", "they", "arrive", "first"], answer: "they" },
+            { id: 29, sentence: "The view from the top was truly _________ .", options: ["a", "more", "into", "zone"], answer: "more" },
+            { id: 30, sentence: "She _________ been studying for many hours.", options: ["either", "will", "everybody", "middle"], answer: "will" },
+            { id: 31, sentence: "She was nervous, _________ she remained calm.", options: ["if", "three", "might", "prepare"], answer: "if" },
+            { id: 32, sentence: "The room was clean and _________ .", options: ["there", "must", "some", "rate"], answer: "some" },
+            { id: 33, sentence: "She smiled _________ at the camera.", options: ["there", "a", "this", "fight"], answer: "there" },
+            { id: 34, sentence: "_________ loves to read historical books.", options: ["will", "deliberately", "what", "without"], answer: "what" },
+            { id: 35, sentence: "She walked slowly _________ the old bridge.", options: ["about", "expose", "second", "expression"], answer: "about" },
+            { id: 36, sentence: "_________ loves to read historical books.", options: ["exciting", "amount", "once", "which"], answer: "which" },
+            { id: 37, sentence: "She completed the task _________ .", options: ["a", "should", "yes", "when"], answer: "when" },
+            { id: 38, sentence: "She felt _________ after the long journey.", options: ["myself", "and", "one", "an"], answer: "one" },
+            { id: 39, sentence: "_________ helped me finish the difficult task.", options: ["their", "only", "present", "might"], answer: "their" },
+            { id: 40, sentence: "She wore a _________ outfit to the event.", options: ["we", "three", "all", "may"], answer: "all" },
+            { id: 41, sentence: "The children played _________ in the yard.", options: ["career", "also", "active", "may"], answer: "also" },
+            { id: 42, sentence: "He walked _________ to avoid being late.", options: ["how", "pretty", "connect", "second"], answer: "how" },
+            { id: 43, sentence: "He was very _________ about the results.", options: ["will", "specifically", "an", "many"], answer: "many" },
+            { id: 44, sentence: "She _________ not attend the important meeting.", options: ["do", "my", "hi", "either"], answer: "do" },
+            { id: 45, sentence: "They need to _________ as a team.", options: ["slightly", "could", "has", "several"], answer: "has" },
+            { id: 46, sentence: "The task turned out to be quite _________ .", options: ["put", "among", "most", "an"], answer: "most" },
+            { id: 47, sentence: "A _________ can change someone's life.", options: ["his", "yes", "people", "personally"], answer: "people" },
+            { id: 48, sentence: "He was very _________ about the results.", options: ["other", "do", "hello", "unfortunately"], answer: "other" },
+            { id: 49, sentence: "A _________ can change someone's life.", options: ["myself", "time", "gather", "unlikely"], answer: "time" },
+            { id: 50, sentence: "He walked _________ to avoid being late.", options: ["so", "usual", "ice", "accuse"], answer: "so" },
+            { id: 51, sentence: "He learned to _________ when he was young.", options: ["and", "today", "was", "who"], answer: "was" },
+            { id: 52, sentence: "She met _________ for the first time at school.", options: ["neither", "retire", "spot", "we"], answer: "we" },
+            { id: 53, sentence: "He politely asked _________ for directions.", options: ["a", "these", "traditional", "among"], answer: "these" },
+            { id: 54, sentence: "She _________ not attend the important meeting.", options: ["hi", "advance", "least", "may"], answer: "may" },
+            { id: 55, sentence: "She kept the old photo _________ her bag.", options: ["hello", "average", "powerful", "like"], answer: "like" },
+            { id: 56, sentence: "She must _________ before the deadline.", options: ["use", "argument", "must", "exactly"], answer: "use" },
+            { id: 57, sentence: "The note was slipped _________ the door.", options: ["involved", "into", "automatically", "will"], answer: "into" },
+            { id: 58, sentence: "She works full-time _________ she also studies.", options: ["hello", "yourself", "an", "than"], answer: "than" },
+            { id: 59, sentence: "She _________ visits her grandmother on Sundays.", options: ["phrase", "hi", "strict", "up"], answer: "up" },
+            { id: 60, sentence: "He answered _________ without hesitation.", options: ["everybody", "smart", "out", "hello"], answer: "out" },
+            { id: 61, sentence: "_________ was the most dedicated student.", options: ["along", "immediate", "who", "construction"], answer: "who" },
+            { id: 62, sentence: "She met _________ for the first time at school.", options: ["retain", "except", "them", "hello"], answer: "them" },
+            { id: 63, sentence: "They love to _________ on weekends.", options: ["appeal", "under", "make", "an"], answer: "make" },
+            { id: 64, sentence: "He left early _________ avoid the heavy traffic.", options: ["currently", "hi", "accurate", "because"], answer: "because" },
+            { id: 65, sentence: "She wore a _________ outfit to the event.", options: ["such", "can", "lay", "and"], answer: "such" },
+            { id: 66, sentence: "The cat hid _________ the sofa again.", options: ["fix", "a", "through", "none"], answer: "through" },
+            { id: 67, sentence: "They need to _________ as a team.", options: ["get", "possible", "than", "a"], answer: "get" },
+            { id: 68, sentence: "The old _________ was finally repaired.", options: ["ourselves", "work", "deliver", "whereas"], answer: "work" },
+            { id: 69, sentence: "The view from the top was truly _________ .", options: ["even", "among", "an", "whether"], answer: "even" },
+            { id: 70, sentence: "The weather was _________ that afternoon.", options: ["throughout", "had", "different", "cousin"], answer: "different" },
+            { id: 71, sentence: "_________ loves to read historical books.", options: ["express", "its", "effectively", "relative"], answer: "its" },
+            { id: 72, sentence: "He walked _________ to avoid being late.", options: ["no", "her", "patient", "overcome"], answer: "no" },
+            { id: 73, sentence: "_________ is coming to the birthday party.", options: ["agree", "trip", "our", "an"], answer: "our" },
+            { id: 74, sentence: "He seemed _________ about his decision.", options: ["rid", "new", "independence", "though"], answer: "new" },
+            { id: 75, sentence: "He noticed a small _________ on the floor.", options: ["excellent", "yes", "film", "before"], answer: "film" },
+            { id: 76, sentence: "The news was _________ for the whole family.", options: ["hello", "ride", "near", "just"], answer: "just" },
+            { id: 77, sentence: "He answered _________ without hesitation.", options: ["only", "will", "reserve", "because"], answer: "only" },
+            { id: 78, sentence: "He tries to _________ every single day.", options: ["see", "second", "ever", "before"], answer: "see" },
+            { id: 79, sentence: "The weather was _________ that afternoon.", options: ["a", "hi", "used", "tale"], answer: "used" },
+            { id: 80, sentence: "The news was _________ for the whole family.", options: ["everyone", "than", "behind", "good"], answer: "good" },
+            { id: 81, sentence: "The _________ was found near the road.", options: ["cheap", "water", "beyond", "this"], answer: "water" },
+            { id: 82, sentence: "They love to _________ on weekends.", options: ["tonight", "a", "plus", "been"], answer: "been" },
+            { id: 83, sentence: "She was asked to _________ the class.", options: ["tank", "need", "us", "intelligent"], answer: "need" },
+            { id: 84, sentence: "She _________ been studying for many hours.", options: ["should", "add", "exactly", "we"], answer: "should" },
+            { id: 85, sentence: "The children played _________ in the yard.", options: ["behind", "take", "very", "direct"], answer: "very" },
+            { id: 86, sentence: "The news was _________ for the whole family.", options: ["warn", "a", "nor", "any"], answer: "any" },
+            { id: 87, sentence: "He bought a new _________ at the market.", options: ["history", "your", "a", "without"], answer: "history" },
+            { id: 88, sentence: "He walked _________ to avoid being late.", options: ["latter", "an", "anyone", "often"], answer: "often" },
+            { id: 89, sentence: "The old _________ was finally repaired.", options: ["way", "its", "except", "once"], answer: "way" },
+            { id: 90, sentence: "He _________ checks his messages.", options: ["towards", "well", "refer", "an"], answer: "well" },
+            { id: 91, sentence: "He noticed a small _________ on the floor.", options: ["an", "official", "art", "though"], answer: "art" },
+            { id: 92, sentence: "She refused to _________ without support.", options: ["can", "definitely", "church", "know"], answer: "know" },
+            { id: 93, sentence: "He began to _________ at the age of ten.", options: ["were", "whereas", "amazing", "had"], answer: "were" },
+            { id: 94, sentence: "She _________ forgets to lock the door.", options: ["against", "suffer", "whoever", "then"], answer: "then" },
+            { id: 95, sentence: "_________ helped me finish the difficult task.", options: ["daily", "boy", "grow", "my"], answer: "my" },
+            { id: 96, sentence: "He _________ checks his messages.", options: ["a", "surgery", "repeat", "first"], answer: "first" },
+            { id: 97, sentence: "He learned to _________ when he was young.", options: ["machine", "would", "although", "should"], answer: "would" },
+            { id: 98, sentence: "He noticed a small _________ on the floor.", options: ["who", "money", "mean", "critical"], answer: "money" },
+            { id: 99, sentence: "The task turned out to be quite _________ .", options: ["should", "he", "as", "each"], answer: "each" },
+            { id: 100, sentence: "He spoke _________ great confidence.", options: ["touch", "stranger", "could", "over"], answer: "over" }
+        ];
+
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let isAnswered = false;
+
+        const welcomeScreen = document.getElementById('welcome-screen');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsScreen = document.getElementById('results-screen');
+        const scoreBoard = document.getElementById('score-board');
+        
+        const qSentenceEl = document.getElementById('q-sentence');
+        const qNumberEl = document.getElementById('q-number');
+        const optionsGrid = document.getElementById('options-grid');
+        const feedbackArea = document.getElementById('feedback-area');
+        const feedbackMsg = document.getElementById('feedback-msg');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        const currentScoreEl = document.getElementById('current-score');
+        const totalQuestionsEl = document.getElementById('total-questions');
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function startQuiz() {
+            score = 0;
+            currentIndex = 0;
+            isAnswered = false;
+            
+            currentQuestions = shuffleArray([...questionData]).slice(0, 100);
+            
+            welcomeScreen.classList.add('hidden');
+            resultsScreen.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            scoreBoard.classList.remove('hidden');
+            
+            totalQuestionsEl.innerText = currentQuestions.length;
+            updateScore();
+            
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = currentQuestions[currentIndex];
+            
+            qSentenceEl.innerText = q.sentence;
+            qNumberEl.innerText = currentIndex + 1;
+            
+            const progressPercent = ((currentIndex) / currentQuestions.length) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+            progressText.innerText = `${currentIndex + 1} / ${currentQuestions.length}`;
+
+            feedbackArea.classList.add('hidden');
+            feedbackArea.className = "bg-slate-50 p-6 border-t border-slate-100 hidden flex flex-col md:flex-row justify-between items-center gap-4";
+            
+            optionsGrid.innerHTML = '';
+            
+            let shuffledOptions = shuffleArray([...q.options]);
+            
+            shuffledOptions.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 bg-white text-slate-700 font-semibold hover:border-indigo-400 focus:outline-none text-lg";
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(btn, opt, q.answer);
+                optionsGrid.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedBtn, selectedOption, correctOption) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const buttons = optionsGrid.querySelectorAll('button');
+            
+            if (selectedOption === correctOption) {
+                score++;
+                updateScore();
+                selectedBtn.classList.add('correct-answer');
+                selectedBtn.innerHTML += ` <span class="float-right text-green-600 text-xl">✓</span>`;
+                showFeedback(true, "إجابة صحيحة! أحسنت.");
+            } else {
+                selectedBtn.classList.add('wrong-answer');
+                selectedBtn.innerHTML += ` <span class="float-right text-red-600 text-xl">✕</span>`;
+                
+                buttons.forEach(btn => {
+                    if (btn.innerText === correctOption) {
+                        btn.classList.add('correct-answer');
+                        btn.innerHTML += ` <span class="float-right text-green-600 text-xl">✓</span>`;
+                    }
+                });
+                showFeedback(false, `إجابة خاطئة. الكلمة الصحيحة هي: <span class="text-indigo-600">${correctOption}</span>`);
+            }
+
+            buttons.forEach(btn => btn.disabled = true);
+        }
+
+        function showFeedback(isCorrect, message) {
+            feedbackArea.classList.remove('hidden');
+            feedbackArea.classList.add('fade-in');
+            
+            if (isCorrect) {
+                feedbackMsg.innerHTML = `<span class="text-green-600 flex items-center gap-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> ${message}</span>`;
+            } else {
+                feedbackMsg.innerHTML = `<span class="text-red-600 flex items-center gap-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg> ${message}</span>`;
+            }
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) {
+                loadQuestion();
+            } else {
+                endQuiz();
+            }
+        }
+
+        function updateScore() {
+            currentScoreEl.innerText = score;
+        }
+
+        function endQuiz() {
+            quizContainer.classList.add('hidden');
+            scoreBoard.classList.add('hidden');
+            resultsScreen.classList.remove('hidden');
+            
+            document.getElementById('final-score').innerText = score;
+            document.getElementById('final-wrong').innerText = currentQuestions.length - score;
+            
+            const percent = Math.round((score / currentQuestions.length) * 100);
+            document.getElementById('final-percent').innerText = `${percent}%`;
+        }
+
+        function restartQuiz() {
+            startQuiz();
+        }
+
+        function showWelcome() {
+            resultsScreen.classList.add('hidden');
+            welcomeScreen.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
+

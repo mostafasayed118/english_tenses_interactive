@@ -1,0 +1,54 @@
+{
+  "paths": {
+    "input_dir": "data/input",
+    "output_dir": "data/output",
+    "backup_dir": "data/backup",
+    "log_dir": "logs",
+    "current_questions_file": "data/output/questions_master.json",
+    "glob_pattern": "questions_*.json"
+  },
+  "validation": {
+    "required_fields": [
+      "id",
+      "category",
+      "cefr_level",
+      "question_type",
+      "question_text",
+      "options",
+      "correct_answer",
+      "explanation",
+      "tags"
+    ],
+    "options_min": 2,
+    "options_max": 6,
+    "require_letter_prefix": true,
+    "valid_letter_prefixes": ["A)", "B)", "C)", "D)", "E)", "F)"],
+    "duplicate_detection": "question_text_normalized",
+    "cefr_levels_allowed": [
+      "A1", "A2", "B1", "B2", "C1", "C2", "Pre-A1"
+    ],
+    "question_types_allowed": [
+      "multiple_choice",
+      "true_false",
+      "fill_blank",
+      "matching"
+    ]
+  },
+  "id_remap": {
+    "strategy": "sequential",
+    "start_id": 1,
+    "preserve_order_by": "file_discovery_then_original_id"
+  },
+  "output": {
+    "master_filename": "questions_master.json",
+    "report_filename": "migration_report.txt",
+    "indent": 2,
+    "ensure_ascii": false
+  },
+  "safety": {
+    "create_backup": true,
+    "atomic_write": true,
+    "max_file_size_mb": 100,
+    "fail_on_no_input": true
+  }
+}

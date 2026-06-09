@@ -1,0 +1,22 @@
+18:17:02  INFO     Log file: E:\English\migration-tool\logs\migration_20260607_181702.log
+18:17:02  INFO     ============================================================
+18:17:02  INFO     Question-bank migration starting
+18:17:02  INFO     ============================================================
+18:17:02  INFO     Config:        E:\English\migration-tool\config.json
+18:17:02  INFO     Input dir:     E:\English\migration-tool\data\input
+18:17:02  INFO     Glob:          questions_*.json
+18:17:02  INFO     Output dir:    E:\English\migration-tool\data\output
+18:17:02  INFO     Backup dir:    E:\English\migration-tool\data\backup
+18:17:02  INFO     Master file:   E:\English\migration-tool\data\output\questions_master.json
+18:17:02  INFO     Mode:          LIVE
+18:17:02  INFO     Discovered 3 input file(s) matching questions_*.json in E:\English\migration-tool\data\input
+18:17:02  INFO     Backup created: E:\English\migration-tool\data\backup\questions_master_backup_20260607_181702.json
+18:17:02  INFO     ✓ questions_A1.json: 4 entries
+18:17:02  INFO     ✓ questions_A2.json: 5 entries
+18:17:02  ERROR    ✗ questions_corrupt.json: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+18:17:02  INFO     Validation done. read=9  invalid=2  kept=7
+18:17:02  INFO     Dedupe: dropped 1 duplicate(s)
+18:17:02  INFO     ID remap: rewrote 3 id(s) (sequential, start=1)
+18:17:02  INFO     Wrote master file: E:\English\migration-tool\data\output\questions_master.json (6 questions)
+18:17:02  INFO     Wrote report:      E:\English\migration-tool\data\output\migration_report.txt
+18:17:02  INFO     Done.

@@ -1,0 +1,14 @@
+18:32:21  INFO     Log file: E:\English\migration-tool\logs\migration_20260607_183221.log
+18:32:21  INFO     ============================================================
+18:32:21  INFO     Question-bank migration starting
+18:32:21  INFO     ============================================================
+18:32:21  INFO     Config:        E:\English\migration-tool\config.json
+18:32:21  INFO     Input dir:     E:\English\migration-tool\data\input
+18:32:21  INFO     Glob:          questions_*.json
+18:32:21  INFO     Output dir:    E:\English\migration-tool\data\output
+18:32:21  INFO     Backup dir:    E:\English\migration-tool\data\backup
+18:32:21  INFO     Master file:   E:\English\migration-tool\data\output\questions_master.json
+18:32:21  INFO     Mode:          DRY RUN
+18:32:21  INFO     Discovered 0 input file(s) matching questions_*.json in E:\English\migration-tool\data\input
+18:32:21  ERROR    ✗ No input files found in E:\English\migration-tool\data\input (glob=questions_*.json)
+18:32:21  ERROR    Migration aborted: No input files found in E:\English\migration-tool\data\input (glob=questions_*.json)

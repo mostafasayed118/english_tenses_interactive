@@ -1,0 +1,34 @@
+18:15:43  INFO     Log file: E:\English\migration-tool\logs\migration_20260607_181543.log
+18:15:43  INFO     ============================================================
+18:15:43  INFO     Question-bank migration starting
+18:15:43  INFO     ============================================================
+18:15:43  INFO     Config:        E:\English\migration-tool\config.json
+18:15:43  INFO     Input dir:     E:\English\migration-tool\data\input
+18:15:43  INFO     Glob:          questions_*.json
+18:15:43  INFO     Output dir:    E:\English\migration-tool\data\output
+18:15:43  INFO     Backup dir:    E:\English\migration-tool\data\backup
+18:15:43  INFO     Master file:   E:\English\migration-tool\data\output\questions_master.json
+18:15:43  INFO     Mode:          LIVE
+18:15:43  INFO     Discovered 3 input file(s) matching questions_*.json in E:\English\migration-tool\data\input
+18:15:43  INFO     No existing file to back up at E:\English\migration-tool\data\output\questions_master.json
+18:15:43  INFO     ✓ questions_A1.json: 4 entries
+18:15:43  INFO     ✓ questions_A2.json: 5 entries
+18:15:43  ERROR    ✗ questions_corrupt.json: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+18:15:43  INFO     Validation done. read=9  invalid=2  kept=7
+18:15:43  INFO     Dedupe: dropped 1 duplicate(s)
+18:15:43  INFO     ID remap: rewrote 3 id(s) (sequential, start=1)
+18:15:43  ERROR    Unhandled exception: [WinError 32] The process cannot access the file because it is being used by another process: 'E:\\English\\migration-tool\\data\\output\\.questions_master.json.1gra_2nd.tmp' -> 'E:\\English\\migration-tool\\data\\output\\questions_master.json'
+Traceback (most recent call last):
+  File "E:\English\migration-tool\migrate_questions.py", line 735, in main
+    run_migration(cfg, dry_run=args.dry_run, no_backup=args.no_backup)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\English\migration-tool\migrate_questions.py", line 635, in run_migration
+    atomic_write_text(master_path, master_text)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\English\migration-tool\migrate_questions.py", line 413, in atomic_write_text
+    Path(tmp_name).replace(path)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Python314\Lib\pathlib\__init__.py", line 1091, in replace
+    os.replace(self, target)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'E:\\English\\migration-tool\\data\\output\\.questions_master.json.1gra_2nd.tmp' -> 'E:\\English\\migration-tool\\data\\output\\questions_master.json'

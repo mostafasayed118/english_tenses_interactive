@@ -1,0 +1,21 @@
+18:15:27  INFO     Log file: E:\English\migration-tool\logs\migration_20260607_181527.log
+18:15:27  INFO     ============================================================
+18:15:27  INFO     Question-bank migration starting
+18:15:27  INFO     ============================================================
+18:15:27  INFO     Config:        E:\English\migration-tool\config.json
+18:15:27  INFO     Input dir:     E:\English\migration-tool\data\input
+18:15:27  INFO     Glob:          questions_*.json
+18:15:27  INFO     Output dir:    E:\English\migration-tool\data\output
+18:15:27  INFO     Backup dir:    E:\English\migration-tool\data\backup
+18:15:27  INFO     Master file:   E:\English\migration-tool\data\output\questions_master.json
+18:15:27  INFO     Mode:          DRY RUN
+18:15:27  INFO     Discovered 3 input file(s) matching questions_*.json in E:\English\migration-tool\data\input
+18:15:27  INFO     ✓ questions_A1.json: 4 entries
+18:15:27  INFO     ✓ questions_A2.json: 5 entries
+18:15:27  ERROR    ✗ questions_corrupt.json: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+18:15:27  INFO     Validation done. read=9  invalid=2  kept=7
+18:15:27  INFO     Dedupe: dropped 1 duplicate(s)
+18:15:27  INFO     ID remap: rewrote 3 id(s) (sequential, start=1)
+18:15:27  INFO     [DRY RUN] would write 6 questions → E:\English\migration-tool\data\output\questions_master.json
+18:15:27  INFO     [DRY RUN] would write report   → E:\English\migration-tool\data\output\migration_report.txt
+18:15:27  INFO     Done.

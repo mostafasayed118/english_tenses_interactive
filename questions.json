@@ -1,0 +1,132 @@
+[
+  {
+    "id": 1,
+    "category": "Grammar",
+    "question": "She ___ to work every day.",
+    "options": [
+      "go",
+      "goes",
+      "going",
+      "gone"
+    ],
+    "correctAnswer": "goes",
+    "explanation": ""
+  },
+  {
+    "id": 2,
+    "category": "Grammar",
+    "question": "If I ___ enough money, I would travel the world.",
+    "options": [
+      "have",
+      "had",
+      "will have",
+      "having"
+    ],
+    "correctAnswer": "had",
+    "explanation": ""
+  },
+  {
+    "id": 3,
+    "category": "Vocabulary",
+    "question": "The opposite of 'ancient' is ___.",
+    "options": [
+      "modern",
+      "old",
+      "historic",
+      "traditional"
+    ],
+    "correctAnswer": "modern",
+    "explanation": ""
+  },
+  {
+    "id": 4,
+    "category": "Prepositions",
+    "question": "The meeting starts ___ 9:00 a.m.",
+    "options": [
+      "in",
+      "on",
+      "at",
+      "for"
+    ],
+    "correctAnswer": "at",
+    "explanation": ""
+  },
+  {
+    "id": 5,
+    "category": "Tenses",
+    "question": "They ___ dinner when the phone rang.",
+    "options": [
+      "have",
+      "were having",
+      "had",
+      "are having"
+    ],
+    "correctAnswer": "were having",
+    "explanation": ""
+  },
+  {
+    "id": 6,
+    "category": "Passive Voice",
+    "question": "The report ___ by the manager yesterday.",
+    "options": [
+      "approved",
+      "was approved",
+      "approves",
+      "is approving"
+    ],
+    "correctAnswer": "was approved",
+    "explanation": ""
+  },
+  {
+    "id": 7,
+    "category": "Conditionals",
+    "question": "If it rains tomorrow, we ___ at home.",
+    "options": [
+      "stay",
+      "stayed",
+      "will stay",
+      "staying"
+    ],
+    "correctAnswer": "will stay",
+    "explanation": ""
+  },
+  {
+    "id": 8,
+    "category": "Articles",
+    "question": "He bought ___ umbrella because it was raining.",
+    "options": [
+      "a",
+      "an",
+      "the",
+      "some"
+    ],
+    "correctAnswer": "an",
+    "explanation": ""
+  },
+  {
+    "id": 9,
+    "category": "Reported Speech",
+    "question": "She said that she ___ tired.",
+    "options": [
+      "is",
+      "was",
+      "were",
+      "be"
+    ],
+    "correctAnswer": "was",
+    "explanation": ""
+  },
+  {
+    "id": 10,
+    "category": "Comparatives",
+    "question": "This exercise is ___ than the last one.",
+    "options": [
+      "difficult",
+      "more difficult",
+      "most difficult",
+      "difficulty"
+    ],
+    "correctAnswer": "more difficult",
+    "explanation": ""
+  }
+]
